@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow — Produtos</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <button class="botao-menu-mobile" data-abrir-menu aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="overlay-sidebar" data-overlay-sidebar></div>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.png" alt="Logo StockFlow" />
+        <span>Stock<b>Flow</b></span>
+      </div>
+
+      <div class="sidebar-usuario">
+        <div class="avatar" data-usuario-avatar>U</div>
+        <div class="info-usuario">
+          <p data-usuario-nome>Carregando...</p>
+          <span data-usuario-cargo>—</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu" id="menuDinamico"></nav>
+
+      <div class="sidebar-sair">
+        <a href="#" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <main class="conteudo">
+      <div class="topo-pagina">
+        <div>
+          <h1>Produtos</h1>
+          <p>Consulte todos os itens cadastrados no estoque.</p>
+        </div>
+        <a href="cadastro.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo produto
+        </a>
+      </div>
+
+      <section class="painel">
+        <div class="barra-filtros">
+          <div class="campo-busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="campoBusca" placeholder="Buscar produto pelo nome..." />
+          </div>
+          <select id="filtroCategoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+
+        <!-- Visualização em tabela -->
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr id="linhaCabecalhoProdutos">
+                <th>Produto</th>
+                <th>Código de barras</th>
+                <th>Categoria</th>
+                <th>Unidade</th>
+                <th>Quantidade</th>
+                <th>Tipo</th>
+                <th>Preço Unit.</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabelaProdutos"><!-- preenchido via JS --></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de confirmação de exclusão de produto -->
+  <div class="modal-overlay" id="modalExcluirProduto">
+    <div class="modal">
+      <div class="modal-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </div>
+      <h3>Excluir produto?</h3>
+      <p id="textoModalExcluirProduto">Esta ação não pode ser desfeita.</p>
+      <div class="modal-acoes">
+        <button class="btn btn-secundario" id="btnCancelarExclusaoProduto">Cancelar</button>
+        <button class="btn btn-perigo" id="btnConfirmarExclusaoProduto">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/produtos.js"></script>
+</body>
+</html>

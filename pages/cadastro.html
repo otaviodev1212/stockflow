@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow — Cadastrar Produto</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <button class="botao-menu-mobile" data-abrir-menu aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="overlay-sidebar" data-overlay-sidebar></div>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.png" alt="Logo StockFlow" />
+        <span>Stock<b>Flow</b></span>
+      </div>
+
+      <div class="sidebar-usuario">
+        <div class="avatar" data-usuario-avatar>U</div>
+        <div class="info-usuario">
+          <p data-usuario-nome>Carregando...</p>
+          <span data-usuario-cargo>—</span>
+        </div>
+      </div>
+
+      <!-- Menu é montado dinamicamente pelo cadastro.js conforme o tipo do usuário -->
+      <nav class="sidebar-menu" id="menuDinamico"></nav>
+
+      <div class="sidebar-sair">
+        <a href="#" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <main class="conteudo">
+      <div class="topo-pagina">
+        <div>
+          <h1>Cadastrar produto</h1>
+          <p>Adicione um novo item ao estoque do StockFlow.</p>
+        </div>
+        <a href="produtos.html" class="btn btn-secundario">Voltar para produtos</a>
+      </div>
+
+      <section class="painel" style="max-width: 560px;">
+        <form id="formProduto" novalidate>
+          <div class="form-group">
+            <label for="nomeProduto">Nome do produto</label>
+            <input type="text" id="nomeProduto" placeholder="Ex.: Coca-Cola 2L" required />
+          </div>
+
+          <div class="form-group">
+            <label for="categoriaProduto">Categoria</label>
+            <input type="text" id="categoriaProduto" list="listaCategorias" placeholder="Ex.: Alimentos, Bebidas, Legumes..." required />
+            <datalist id="listaCategorias"><!-- preenchido via JS com categorias já usadas --></datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="codigoBarrasProduto">Código de barras</label>
+            <input type="text" id="codigoBarrasProduto" placeholder="Ex.: 7891234567890" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="quantidadeProduto">Quantidade</label>
+              <input type="number" id="quantidadeProduto" min="0" step="1" placeholder="Ex: 5" required />
+            </div>
+            <div class="form-group">
+              <label for="tipoProduto">Tipo de Produto</label>
+              <select id="tipoProduto" required>
+                <option value="">Selecione o tipo</option>
+                <option value="unidade">Unidade</option>
+                <option value="caixa">Caixa</option>
+                <option value="pacote">Pacote</option>
+                <option value="fardo">Fardo</option>
+                <option value="kg">Kg</option>
+                <option value="litro">Litro</option>
+                <option value="metro">Metro</option>
+                <option value="dúzia">Dúzia</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="unidadePorTipoProduto">Unidade</label>
+              <input type="number" id="unidadePorTipoProduto" min="1" step="0.01" placeholder="Ex: 10" required />
+            </div>
+            <div class="form-group">
+              <label for="precoProduto">Preço (R$)</label>
+              <input type="number" id="precoProduto" min="0" step="0.01" placeholder="0,00" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dataProduto">Data de cadastro</label>
+            <input type="date" id="dataProduto" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-bloco">Salvar produto</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/cadastro.js"></script>
+</body>
+</html>

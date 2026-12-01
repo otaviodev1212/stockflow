@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow — Entrar</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page">
+
+  <main class="login-card">
+    <div class="login-logo">
+      <img src="assets/logo.png" alt="Logo StockFlow" />
+      <h1>Stock<span>Flow</span></h1>
+      <p>Controle de estoque simples e eficiente</p>
+    </div>
+
+    <!-- Mensagem de erro exibida via JS quando o login falha -->
+    <div class="login-erro" id="mensagemErro"></div>
+
+    <form id="formLogin" novalidate>
+      <div class="form-group">
+        <label for="usuario">Usuário ou Email</label>
+        <input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário ou email" autocomplete="username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-bloco">Entrar</button>
+    </form>
+
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

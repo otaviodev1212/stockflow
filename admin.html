@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow — Painel Administrativo</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Botão hamburguer (some em telas grandes) -->
+  <button class="botao-menu-mobile" data-abrir-menu aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="overlay-sidebar" data-overlay-sidebar></div>
+
+  <div class="app-layout">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo StockFlow" />
+        <span>Stock<b>Flow</b></span>
+      </div>
+
+      <div class="sidebar-usuario">
+        <div class="avatar" data-usuario-avatar>A</div>
+        <div class="info-usuario">
+          <p data-usuario-nome>Carregando...</p>
+          <span data-usuario-cargo>—</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="admin.html" class="ativo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <a href="pages/usuarios.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M21.5 20c0-2.8-1.7-5.1-4.2-6"/></svg>
+          Usuários
+        </a>
+        <a href="pages/produtos.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          Estoque
+        </a>
+        <a href="pages/relatorio.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+          Relatórios
+        </a>
+      </nav>
+
+      <div class="sidebar-sair">
+        <a href="#" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTEÚDO ===================== -->
+    <main class="conteudo">
+      <div class="topo-pagina">
+        <div>
+          <h1>Visão geral</h1>
+          <p>Acompanhe os principais números do StockFlow em tempo real.</p>
+        </div>
+      </div>
+
+      <!-- Cards de estatísticas preenchidos via JS (admin.js) -->
+      <section class="grid-stats">
+        <div class="card stat-card">
+          <div class="icone-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M21.5 20c0-2.8-1.7-5.1-4.2-6"/></svg>
+          </div>
+          <div class="texto-stat">
+            <span>Total de funcionários</span>
+            <strong id="totalFuncionarios">0</strong>
+          </div>
+        </div>
+
+        <div class="card stat-card stat-sucesso">
+          <div class="icone-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          </div>
+          <div class="texto-stat">
+            <span>Total de produtos</span>
+            <strong id="totalProdutos">0</strong>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Atalhos rápidos -->
+      <section class="painel">
+        <div class="painel-cabecalho">
+          <h2>Atalhos rápidos</h2>
+        </div>
+        <div class="grid-stats" style="margin-bottom:0;">
+          <a href="pages/usuarios.html" class="card" style="display:flex;align-items:center;gap:14px;">
+            <div class="icone-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+            <div><strong style="display:block;font-size:0.9rem;">Novo funcionário</strong><span style="font-size:0.78rem;color:var(--texto-secundario);">Cadastrar acesso</span></div>
+          </a>
+          <a href="pages/cadastro.html" class="card" style="display:flex;align-items:center;gap:14px;">
+            <div class="icone-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+            <div><strong style="display:block;font-size:0.9rem;">Novo produto</strong><span style="font-size:0.78rem;color:var(--texto-secundario);">Cadastrar item no estoque</span></div>
+          </a>
+          <a href="pages/relatorio.html" class="card" style="display:flex;align-items:center;gap:14px;">
+            <div class="icone-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg></div>
+            <div><strong style="display:block;font-size:0.9rem;">Ver relatórios</strong><span style="font-size:0.78rem;color:var(--texto-secundario);">Exportar PDF</span></div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

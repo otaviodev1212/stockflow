@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow — Pesquisar Produtos</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <button class="botao-menu-mobile" data-abrir-menu aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="overlay-sidebar" data-overlay-sidebar></div>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.png" alt="Logo StockFlow" />
+        <span>Stock<b>Flow</b></span>
+      </div>
+
+      <div class="sidebar-usuario">
+        <div class="avatar" data-usuario-avatar>U</div>
+        <div class="info-usuario">
+          <p data-usuario-nome>Carregando...</p>
+          <span data-usuario-cargo>—</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu" id="menuDinamico"></nav>
+
+      <div class="sidebar-sair">
+        <a href="#" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <main class="conteudo">
+      <div class="topo-pagina">
+        <div>
+          <h1>Pesquisar produtos</h1>
+          <p>Use os filtros abaixo para encontrar itens específicos no estoque.</p>
+        </div>
+      </div>
+
+      <section class="painel">
+        <form id="formPesquisa" class="filtros-relatorio" novalidate>
+          <div class="form-group">
+            <label for="pesquisaNome">Nome do produto</label>
+            <input type="text" id="pesquisaNome" placeholder="Ex.: Produlto01" />
+          </div>
+          <div class="form-group">
+            <label for="pesquisaCategoria">Categoria</label>
+            <select id="pesquisaCategoria">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pesquisaPrecoMin">Preço mínimo</label>
+            <input type="number" id="pesquisaPrecoMin" min="0" step="0.01" placeholder="0,00" />
+          </div>
+          <div class="form-group">
+            <label for="pesquisaPrecoMax">Preço máximo</label>
+            <input type="number" id="pesquisaPrecoMax" min="0" step="0.01" placeholder="0,00" />
+          </div>
+          <button type="submit" class="btn btn-primary">Pesquisar</button>
+          <button type="button" id="btnLimparPesquisa" class="btn btn-secundario">Limpar</button>
+        </form>
+      </section>
+
+      <section class="painel">
+        <div class="painel-cabecalho">
+          <h2>Resultados</h2>
+          <span id="contadorResultados" style="font-size:0.82rem;color:var(--texto-secundario);"></span>
+        </div>
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr><th>Produto</th><th>Categoria</th><th>Quantidade</th><th>Preço</th><th>Cadastro</th></tr>
+            </thead>
+            <tbody id="corpoTabelaPesquisa"><!-- preenchido via JS --></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/pesquisa.js"></script>
+</body>
+</html>

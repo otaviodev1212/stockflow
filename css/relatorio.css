@@ -1,0 +1,101 @@
+/* ============================================================
+   STOCKFLOW — relatorio.css
+   Estilos específicos da página de Relatórios
+   (usa style.css como base — este arquivo só complementa)
+   ============================================================ */
+
+.resumo-relatorio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.resumo-relatorio .card {
+  text-align: left;
+}
+
+.resumo-relatorio .card span.rotulo {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+  margin-bottom: 8px;
+}
+
+.resumo-relatorio .card strong.valor {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.resumo-relatorio .card small.detalhe {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--texto-apagado);
+}
+
+/* Cabeçalho impresso — só aparece durante a geração do PDF/impressão */
+.cabecalho-impressao {
+  display: none;
+}
+
+/* Filtros específicos do relatório */
+.filtros-relatorio {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.filtros-relatorio .form-group { margin-bottom: 0; min-width: 180px; flex: 1; }
+
+/* Rodapé de totais na tabela do relatório */
+tfoot td {
+  padding: 14px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-top: 2px solid var(--borda);
+  background: rgba(56, 189, 248, 0.04);
+}
+
+/* ============================================================
+   MODO IMPRESSÃO / GERAÇÃO DE PDF
+   Quando o usuário clicar em "Gerar PDF" nós montamos o PDF via
+   JS (jsPDF), então estas regras servem principalmente para
+   quem usar Ctrl+P como alternativa.
+   ============================================================ */
+@media print {
+  .sidebar,
+  .botao-menu-mobile,
+  .barra-filtros,
+  .filtros-relatorio,
+  .painel-cabecalho .btn,
+  .toast-container {
+    display: none !important;
+  }
+
+  .conteudo {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  body { background: #ffffff; color: #0f172a; }
+
+  .painel, .card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .cabecalho-impressao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .cabecalho-impressao img { width: 40px; height: 40px; }
+}

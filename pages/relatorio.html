@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow — Relatórios</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/relatorio.css" />
+</head>
+<body>
+
+  <button class="botao-menu-mobile" data-abrir-menu aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="overlay-sidebar" data-overlay-sidebar></div>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.png" alt="Logo StockFlow" />
+        <span>Stock<b>Flow</b></span>
+      </div>
+
+      <div class="sidebar-usuario">
+        <div class="avatar" data-usuario-avatar>U</div>
+        <div class="info-usuario">
+          <p data-usuario-nome>Carregando...</p>
+          <span data-usuario-cargo>—</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu" id="menuDinamico"></nav>
+
+      <div class="sidebar-sair">
+        <a href="#" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <main class="conteudo">
+      <div class="topo-pagina">
+        <div>
+          <h1>Relatórios</h1>
+          <p>Resumo geral do estoque com opção de exportação em PDF.</p>
+        </div>
+        <button class="btn btn-primary" id="btnGerarPdf">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9.5 15.5L12 18l2.5-2.5"/></svg>
+          Gerar PDF
+        </button>
+      </div>
+
+      <!-- Cabeçalho que só aparece dentro do PDF gerado -->
+      <div class="cabecalho-impressao" id="cabecalhoImpressao"></div>
+
+      <!-- Resumo em cards -->
+      <section class="resumo-relatorio" id="resumoRelatorio">
+        <div class="card">
+          <span class="rotulo">Produtos cadastrados</span>
+          <strong class="valor" id="resumoTotalProdutos">0</strong>
+          <small class="detalhe">itens distintos no estoque</small>
+        </div>
+        <div class="card">
+          <span class="rotulo">Quantidade total em estoque</span>
+          <strong class="valor" id="resumoTotalQuantidade">0</strong>
+          <small class="detalhe">unidades somadas</small>
+        </div>
+        <div class="card">
+          <span class="rotulo">Valor total em estoque</span>
+          <strong class="valor" id="resumoValorTotal">R$ 0,00</strong>
+          <small class="detalhe">quantidade × preço de cada item</small>
+        </div>
+      </section>
+
+      <section class="painel">
+        <div class="painel-cabecalho">
+          <h2>Detalhamento por produto</h2>
+        </div>
+        <div class="tabela-wrapper">
+          <table id="tabelaRelatorio">
+            <thead>
+              <tr id="linhaCabecalhoRelatorio">
+                <th>Produto</th>
+                <th>Código de barras</th>
+                <th>Categoria</th>
+                <th>Unidade</th>
+                <th>Quantidade</th>
+                <th>Tipo</th>
+                <th>Preço unit.</th>
+                <th>Valor total</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabelaRelatorio"><!-- preenchido via JS --></tbody>
+            <tfoot>
+              <tr id="rodapeRelatorio"><td id="rodapeRotuloTotal" colspan="7">Total geral</td><td id="rodapeValorTotal">R$ 0,00</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <!-- jsPDF + AutoTable: geram o arquivo PDF real do relatório no navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="../js/relatorio.js"></script>
+</body>
+</html>
